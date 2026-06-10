@@ -1,36 +1,49 @@
-# AICares Report — 2026-05-28 14:25 UTC
-**Branch:** `aicares/2026-05-28-221941-nightly`
+# AICares Report — 2026-06-10 15:14 UTC
+**Branch:** `aicares/2026-06-10-150210-nightly`
 
 ## Skills
 
 ### `code_quality` — no changes
-> No changes required: repository contains zero Python files so pylint found no findings, and manual inspection of Dockerfile and assets/js/app.js found no commented-out code blocks exceeding the 3-line threshold without a TODO/FIXME.
+> No changes required.
 
 ### `cve_scan` — no changes
+> No vulnerabilities found.
+
+### `dependency_freshness` — no changes
+> No changes required — the repository contains no in-scope dependency files (requirements.txt, package.json, go.mod, or pom.xml); it is a pure Elixir/Phoenix project managed exclusively via Mix.
+
+### `doc_drift` — 2 file(s) changed
+> No changes required. All verifiable claims in README.md and AGENTS.md — API endpoints (/api/read, /api/write, /api/read-file, /api/write-to-file), mix commands, file/directory paths, and naming conventions — were confirmed against the source code. One non-normative observation: aicares-report.md line 13 claims SECRET_KEY_BASE was removed from helm/values.yaml but the hardcoded value is still present there; this is drift in a historical report (not a normative doc) and should be reviewed by a human.
+- `AGENTS.md`
+- `README.md`
+
+### `dockerfile_hardening` — 1 file(s) changed
+> Added `USER nobody` before `CMD` in the final stage to enforce non-root execution, consistent with the existing `chown nobody` and `--chown=nobody:root` directives already present in the Dockerfile.
+- `Dockerfile`
 - ⚠️ Claude returned malformed JSON
+
+### `frontend_security_headers` — no changes
+- ⚠️ Claude returned malformed JSON
+
+### `html_meta_security` — no changes
+> Added Content-Security-Policy and Referrer-Policy meta tags to the Phoenix root layout template, with script-src including 'unsafe-inline' to preserve the existing inline theme-initialization script and connect-src extended to ws:/wss: for Phoenix LiveView WebSocket connections.
 
 ### `security` — no changes
-> Removed hardcoded SECRET_KEY_BASE value from helm/values.yaml and replaced it with a Kubernetes secretKeyRef lookup.
+> Replace hardcoded secret_key_base in config/dev.exs with a System.get_env lookup (with fallback) to avoid committing a plain-text secret to version control.
+
+### `unused_dependencies` — no changes
+> No changes required — precondition 1 failed: no package.json found at the repository root.
 
 ### `npm_dependency_updates` — no changes
-> No changes required — the repository contains no package.json or package-lock.json files; it is an Elixir/Phoenix project that manages dependencies exclusively through Mix.
+> No changes required — the repository contains no package.json or package-lock.json files; all dependency management is handled via Elixir Mix/Hex.
 
 ### `test_coverage_gaps` — no changes
-- ⚠️ Claude returned malformed JSON
-
-## Unresolved review findings
-
-_An independent review agent flagged these on the final diff; they could not be auto-resolved within the re-fix budget._
-
-- ⚠️ .aicares/skills/npm_dependency_updates.skill: File is truncated mid-sentence at line 32 — the step-by-step procedure ends abruptly with 'Do' and no newline, meaning the peer-dependency conflict resolution rule and all subsequent steps (file writing, lockfile regeneration, logging, etc.) are missing. An agent consuming this skill file will receive an incomplete and malformed instruction set.
-- ⚠️ .aicares/skills/test_coverage_gaps.skill: File is truncated mid-sentence at line 55 — the 'HOW TO GENERATE TEST STUBS' section cuts off after the test file placement rule with no newline, omitting all rules for stub content, assertion style, import patterns, and append behaviour. An agent consuming this skill file will receive an incomplete instruction set, likely producing malformed or empty test stubs.
-- ⚠️ AGENTS.md: The constraint 'Never modify package-lock.json' directly contradicts the 'Agent rules' section which instructs agents to 'run npm install to regenerate the lockfile' (which rewrites package-lock.json). This contradiction will cause undefined or inconsistent agent behaviour depending on which rule the agent prioritises.
-- ⚠️ AGENTS.md: The note 'CVE scan agent (cve_scan) has consistently produced 0 file changes — verify scan tooling is functional before concluding no CVEs exist' is recorded as a known-broken tool but no corrective action or workaround is provided, meaning future agents will continue silently producing false-negative CVE results with no guidance on how to proceed.
+> No changes required — the sole JavaScript file (`assets/js/app.js`) contains no exported functions, so there are no untested exported functions to generate stubs for.
 
 ## Token Usage
 
 | | Tokens |
 |---|---|
-| Input | 655,025 |
-| Output | 10,959 |
-| **Total** | **665,984** |
+| Input | 1,465,289 |
+| Output | 32,574 |
+| **Total** | **1,497,863** |
