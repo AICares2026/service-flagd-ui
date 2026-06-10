@@ -14,8 +14,8 @@ The application can be run with the rest of the demo using the documented
 
 * Run `mix setup` to install and setup dependencies
 * Create a `data` folder: `mkdir data`.
-* Copy [../flagd/demo.flagd.json](../flagd/demo.flagd.json) to `./data/demo.flagd.json`
-  * `cp ../flagd/demo.flagd.json ./data/demo.flagd.json`
+* Copy [./demo.flagd.json](./demo.flagd.json) to `./data/demo.flagd.json`
+  * `cp ./demo.flagd.json ./data/demo.flagd.json`
 * Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
 
 Now you can visit `localhost:4000` from your browser.
@@ -28,7 +28,7 @@ power users.
 You can read the current configuration using this HTTP call:
 
 ```json
-$ curl localhost:8080/feature/api/read | jq
+$ curl localhost:4000/api/read | jq
 
 {
   "flags": {
@@ -73,11 +73,11 @@ Bear in mind that _all_ the data will be rewritten by this write operation.
 $ curl --header "Content-Type: application/json" \
   --request POST \
   --data '{"data": {"$schema":"https://flagd.dev/schema/v0/flags.json","flags":{"adFailure":{"defaultVariant":"on","description":"Fail ad service","state":"ENABLED","variants":{"off":false,"on":true}}...' \
-  http://localhost:8080/feature/api/write
+  http://localhost:4000/api/write
 ```
 
-In addition to the `/read` and `/write` endpoint, we also offer these endpoint
+In addition to the `/api/read` and `/api/write` endpoint, we also offer these endpoint
 to stay compatible with the old version of Flagd-ui:
 
-* `/read-file` (`GET`)
-* `/write-to-file` (`POST`)
+* `/api/read-file` (`GET`)
+* `/api/write-to-file` (`POST`)
